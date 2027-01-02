@@ -1,34 +1,11 @@
-name: Publish shutdown notice to GitHub Pages
+name: Publish shutdown notice to GitHub Pages (suspended)
 
 on:
-  push:
-    branches: [main]
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
+  workflow_dispatch:
 
 jobs:
-  deploy:
-    name: Publish shutdown notice
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  suspended:
+    if: ${{ false }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup GitHub Pages
-        uses: actions/configure-pages@v5
-      - name: Upload shutdown page only
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: shutdown-site
-      - name: Deploy shutdown page
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - run: echo "All site deployment activity is suspended. The published shutdown notice remains online."
