@@ -1,12 +1,8 @@
-name: Deploy static content to Pages
+name: Publish shutdown notice to GitHub Pages
 
 on:
   push:
     branches: [main]
-  workflow_run:
-    workflows: ["中天法門資料自動化流水線"]
-    types: [completed]
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -19,27 +15,20 @@ concurrency:
 
 jobs:
   deploy:
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
-    name: Deploy to GitHub Pages
-
+    name: Publish shutdown notice
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
-
-      - name: Upload Pages artifact
+      - name: Upload shutdown page only
         uses: actions/upload-pages-artifact@v4
         with:
-          path: .
-
-      - name: Deploy to GitHub Pages
+          path: shutdown-site
+      - name: Deploy shutdown page
         id: deployment
         uses: actions/deploy-pages@v4
